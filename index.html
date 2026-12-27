@@ -334,7 +334,7 @@ input.in,select.in{width:100%;min-height:48px;border-radius:12px;border:1.5px so
 /* ---------------- seats: medallion avatars, 66px ---------------- */
 .av{flex:none;display:block;width:66px;height:66px;border-radius:50%;box-shadow:0 7px 14px rgba(0,0,0,.6);transition:transform .25s ease,filter .25s ease}
 .av img{width:100%;height:100%;display:block}
-.hopps{display:flex;justify-content:center;gap:8px;padding:4px 8px 0;z-index:3}
+.hopps{display:flex;justify-content:center;gap:8px;padding:4px 8px 0;z-index:5;overflow:visible}
 .hopp{flex:1;max-width:150px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0;border:0!important;background:none;padding:0;position:relative;text-align:center}
 .hopp .sx{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:-8px;padding:9px 6px 4px;border-radius:12px;border:1px solid var(--line);border-bottom:3px solid var(--seat,#888);background:linear-gradient(rgba(38,30,24,.94),rgba(13,10,8,.94));box-shadow:0 5px 12px rgba(0,0,0,.5)}
 .hopp b{font-size:13.5px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f1e8d6}
@@ -456,6 +456,34 @@ input.in,select.in{width:100%;min-height:48px;border-radius:12px;border:1.5px so
 }
 .table.wide::after{background-image:url('table-l.webp')}.table.wide::before{inset:6% 3%}
 @media (prefers-reduced-motion:reduce){ .car-track{transition:none} }
+
+/* =====================================================================
+   2.5 — faces, speech bubbles, a little motion (CSS only, never waits)
+   ===================================================================== */
+.pc .court+.jkf{display:none}
+.pc.jk:has(.court) .ix{color:#7b2cbf;font-size:calc(var(--w)*.15);background:none;padding:0}
+.av>img:first-child{transition:filter .25s}
+.hopp{overflow:visible}
+.hopp .bub{position:absolute;top:calc(100% + 8px);left:50%;z-index:6;width:max-content;max-width:min(176px,44vw);padding:7px 11px;border-radius:14px;background:#fbf6e8;color:#2a1a0c;font-size:13.5px;font-weight:600;line-height:1.25;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.5);
+  opacity:0;transform:translate(-50%,-6px) scale(.85);transition:opacity .2s,transform .2s;pointer-events:none;white-space:normal}
+.hopp .bub::before{content:"";position:absolute;top:-6px;left:50%;margin-left:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#fbf6e8}
+.hopp .bub.on{opacity:1;transform:translate(-50%,0) scale(1)}
+/* the seats at the screen edges keep their bubble on screen */
+.hopps:not(.n1)>.hopp:first-child .bub{left:auto;right:auto;inset-inline-start:0;transform:translateY(-6px) scale(.85)}
+.hopps:not(.n1)>.hopp:first-child .bub.on{transform:none}
+.hopps:not(.n1)>.hopp:first-child .bub::before{left:auto;margin:0;inset-inline-start:22px}
+.hopps:not(.n1)>.hopp:last-child .bub{left:auto;right:auto;inset-inline-end:0;transform:translateY(-6px) scale(.85)}
+.hopps:not(.n1)>.hopp:last-child .bub.on{transform:none}
+.hopps:not(.n1)>.hopp:last-child .bub::before{left:auto;margin:0;inset-inline-end:22px}
+.hand.deal .pc{animation:v5deal .46s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes v5deal{from{transform:translate(0,-300px) rotate(-10deg) scale(.55);opacity:0}}
+.hmeld.pop{animation:v5pop .5s cubic-bezier(.2,.9,.3,1.3)}
+.hmeld.grow{animation:v5grow .45s ease}
+#discStack .pc.pop{animation:v5drop .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes v5pop{from{transform:translateY(-40px) scale(.7);opacity:0}}
+@keyframes v5grow{40%{transform:scale(1.07);filter:drop-shadow(0 0 10px var(--acc2))}}
+@keyframes v5drop{from{transform:translateY(-36px) rotate(-8deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.hand.deal .pc,.hmeld.pop,.hmeld.grow,#discStack .pc.pop{animation:none}}
 
 </style>
 </head>
@@ -2667,28 +2695,33 @@ rulesHorHtml:"<h2>رامي بتنزيل أول</h2><h3>التحضير</h3><p>2�
 /* ---- i18n/v3_he.js ---- */
 Object.assign(LANG.he, {"pressAgainExit": "לחץ שוב כדי לצאת", "playCpu": "שחק נגד המחשב", "bPetrol": "פטרול", "bFelt": "ירוק", "bWood": "בורדו", "bContrast": "שחור", "tableColor": "צבע הלבד"});
 Object.assign(LANG.he, {"myAvatar": "הדמות שלך", "cardBack": "גב הקלף", "castNote": "רותי, בני ושמעון תמיד נראים אותו דבר — הם שחקני המחשב עם האופי."});
+Object.assign(LANG.he, {"talkOn": "הדמויות מדברות", "talkOnSub": "רותי, בני ושמעון מגיבים במשפט קצר", "tk_careful_meld": "לאט לאט, ככה זה נבנה|סדרה קטנה, אבל שלי|בזהירות, בזהירות...", "tk_careful_win": "סבלנות משתלמת, ילדים|סבתא עוד יודעת משהו|אמרתי לכם, לאט ובטוח", "tk_careful_lose": "אוי, נו. ביד הבאה|לא נורא, יהיה בסדר|הייתי צריכה לחכות עוד קצת", "tk_careful_wow": "אוי! כבר?|רגע, רגע, מאיפה זה הגיע?|אוי ואבוי", "tk_bold_meld": "תתחילו לפחד|זה רק החימום|תרשמו את זה", "tk_bold_win": "מי הבא בתור?|קלאסי. בני לוקח הכול|אמרתי לכם שזה שלי", "tk_bold_lose": "מזל. זה היה מזל נטו|חכו חכו, הסיבוב הבא שלי|בסדר, הרשיתי לכם", "tk_bold_wow": "מה?! איך?|לא ראיתי את זה בא|שנייה, רגע אחד!", "tk_guard_meld": "מינימום סיכון|בשקט בשקט|ככה עושים את זה", "tk_guard_win": "סבלנות ושקט. זה כל הסוד|צפוי לגמרי|לא אמרתי כלום. ניצחתי", "tk_guard_lose": "מעניין. נרשם|גם זה יעבור|נראה אתכם ביד הבאה", "tk_guard_wow": "הממ. לא רע|נו, תראו מי התעורר|זה... לא היה בתוכנית"});
 
 /* ---- i18n/v3_en.js ---- */
 Object.assign(LANG.en, {"pressAgainExit": "Press back again to exit", "playCpu": "Play vs computer", "bPetrol": "Teal", "bFelt": "Green", "bWood": "Burgundy", "bContrast": "Black", "tableColor": "Felt colour"});
 Object.assign(LANG.en, {"myAvatar": "Your character", "cardBack": "Card back", "castNote": "Ruti, Beni and Shimon always look the same — they are the computer players with a personality."});
+Object.assign(LANG.en, {"talkOn": "Characters talk", "talkOnSub": "Ruti, Beni and Shimon react with a short line", "tk_careful_meld": "Slowly, slowly, that's how it's built|A small set, but mine|Carefully now...", "tk_careful_win": "Patience pays, children|Grandma still knows a thing or two|Slow and steady, I told you", "tk_careful_lose": "Oh well. Next hand|Never mind, it'll be fine|I should have waited a little longer", "tk_careful_wow": "Oh! Already?|Wait, wait, where did that come from?|Oh dear", "tk_bold_meld": "Start worrying|That's just the warm-up|Write that down", "tk_bold_win": "Who's next?|Classic. Beni takes it all|Told you it was mine", "tk_bold_lose": "Pure luck. That was luck|Just wait, next round is mine|Fine, I let you have that one", "tk_bold_wow": "What?! How?|Didn't see that coming|Hold on, one second!", "tk_guard_meld": "Minimum risk|Nice and quiet|That's how it's done", "tk_guard_win": "Patience and silence. That's the secret|Entirely predictable|I said nothing. I won", "tk_guard_lose": "Interesting. Noted|This too shall pass|See you next hand", "tk_guard_wow": "Hmm. Not bad|Well, look who woke up|That... was not in the plan"});
 
 /* ---- i18n/v3_ru.js ---- */
 Object.assign(LANG.ru, {"pressAgainExit": "Нажмите ещё раз, чтобы выйти", "playCpu": "Играть с компьютером", "bPetrol": "Бирюзовый", "bFelt": "Зелёный", "bWood": "Бордовый", "bContrast": "Чёрный", "tableColor": "Цвет сукна"});
 Object.assign(LANG.ru, {"myAvatar": "Ваш персонаж", "cardBack": "Рубашка карт", "castNote": "Рути, Бени и Шимон всегда выглядят одинаково — это компьютерные игроки с характером."});
+Object.assign(LANG.ru, {"talkOn": "Персонажи говорят", "talkOnSub": "Рути, Бени и Шимон отвечают короткой фразой", "tk_careful_meld": "Потихоньку, так и строится|Маленькая серия, но моя|Осторожно, осторожно...", "tk_careful_win": "Терпение окупается, детки|Бабушка ещё кое-что умеет|Медленно и верно, я же говорила", "tk_careful_lose": "Ну что ж. В следующей раздаче|Ничего, всё будет хорошо|Надо было ещё подождать", "tk_careful_wow": "Ой! Уже?|Погодите, откуда это?|Ой-ой-ой", "tk_bold_meld": "Начинайте бояться|Это только разминка|Запишите это", "tk_bold_win": "Кто следующий?|Классика. Бени забирает всё|Я же говорил, это моё", "tk_bold_lose": "Чистое везение|Подождите, следующий раунд мой|Ладно, я вам уступил", "tk_bold_wow": "Что?! Как?|Не ожидал такого|Секунду, минутку!", "tk_guard_meld": "Минимум риска|Тихо и спокойно|Вот как это делается", "tk_guard_win": "Терпение и тишина. Вот и весь секрет|Вполне предсказуемо|Я молчал. И выиграл", "tk_guard_lose": "Интересно. Учту|И это пройдёт|Увидимся в следующей раздаче", "tk_guard_wow": "Хм. Неплохо|Смотрите, кто проснулся|Этого... не было в плане"});
 
 /* ---- i18n/v3_es.js ---- */
 Object.assign(LANG.es, {"pressAgainExit": "Pulsa atrás otra vez para salir", "playCpu": "Jugar contra la máquina", "bPetrol": "Petróleo", "bFelt": "Verde", "bWood": "Burdeos", "bContrast": "Negro", "tableColor": "Color del tapete"});
 Object.assign(LANG.es, {"myAvatar": "Tu personaje", "cardBack": "Reverso de las cartas", "castNote": "Ruti, Beni y Shimón siempre se ven igual: son los jugadores de la máquina con carácter."});
+Object.assign(LANG.es, {"talkOn": "Los personajes hablan", "talkOnSub": "Ruti, Beni y Shimón reaccionan con una frase corta", "tk_careful_meld": "Poco a poco se construye|Una serie pequeña, pero mía|Con cuidado...", "tk_careful_win": "La paciencia da frutos, niños|La abuela todavía sabe|Despacio y seguro, os lo dije", "tk_careful_lose": "Bueno. En la próxima mano|No pasa nada, todo irá bien|Debí esperar un poco más", "tk_careful_wow": "¡Ay! ¿Ya?|Espera, ¿de dónde salió eso?|Ay, madre mía", "tk_bold_meld": "Empezad a preocuparos|Esto es solo el calentamiento|Apuntad esto", "tk_bold_win": "¿Quién es el siguiente?|Clásico. Beni se lo lleva todo|Os dije que era mío", "tk_bold_lose": "Suerte pura. Fue suerte|Esperad, la próxima ronda es mía|Vale, os la dejé ganar", "tk_bold_wow": "¿¡Qué!? ¿Cómo?|No lo vi venir|¡Un momento, un segundo!", "tk_guard_meld": "Riesgo mínimo|Tranquilo y en silencio|Así se hace", "tk_guard_win": "Paciencia y silencio. Ese es el secreto|Totalmente previsible|No dije nada. Gané", "tk_guard_lose": "Interesante. Anotado|Esto también pasará|Nos vemos en la próxima mano", "tk_guard_wow": "Mmm. Nada mal|Vaya, mira quién se despertó|Eso... no estaba en el plan"});
 
 /* ---- i18n/v3_ar.js ---- */
 Object.assign(LANG.ar, {"pressAgainExit": "اضغط مرة أخرى للخروج", "playCpu": "العب ضد الكمبيوتر", "bPetrol": "أزرق مخضر", "bFelt": "أخضر", "bWood": "عنابي", "bContrast": "أسود", "tableColor": "لون الطاولة"});
 Object.assign(LANG.ar, {"myAvatar": "شخصيتك", "cardBack": "ظهر الورق", "castNote": "روتي وبيني وشمعون يبدون دائمًا بنفس الشكل — إنهم لاعبو الكمبيوتر أصحاب الشخصية."});
+Object.assign(LANG.ar, {"talkOn": "الشخصيات تتكلم", "talkOnSub": "روتي وبيني وشمعون يردّون بجملة قصيرة", "tk_careful_meld": "شيئًا فشيئًا هكذا نبني|مجموعة صغيرة، لكنها لي|بحذر، بحذر...", "tk_careful_win": "الصبر يُثمر يا أولاد|الجدة ما زالت تعرف|ببطء وثبات، قلت لكم", "tk_careful_lose": "لا بأس. في الجولة القادمة|لا يهم، سيكون كل شيء بخير|كان عليّ أن أنتظر قليلًا", "tk_careful_wow": "أوه! بهذه السرعة؟|لحظة، من أين جاء هذا؟|يا إلهي", "tk_bold_meld": "ابدؤوا بالقلق|هذا مجرد إحماء|سجّلوا هذا", "tk_bold_win": "من التالي؟|كالعادة. بيني يأخذ كل شيء|قلت لكم إنها لي", "tk_bold_lose": "حظ. مجرد حظ|انتظروا، الجولة القادمة لي|حسنًا، تركتكم تفوزون", "tk_bold_wow": "ماذا؟! كيف؟|لم أتوقع هذا|لحظة واحدة!", "tk_guard_meld": "أقل مخاطرة|بهدوء وصمت|هكذا يُفعل الأمر", "tk_guard_win": "الصبر والهدوء. هذا هو السر|متوقَّع تمامًا|لم أقل شيئًا. وفزت", "tk_guard_lose": "مثير للاهتمام. سجّلت ذلك|وهذا أيضًا سيمضي|أراكم في الجولة القادمة", "tk_guard_wow": "همم. ليس سيئًا|انظروا من استيقظ|هذا... لم يكن في الخطة"});
 
 /* ---- app_core.js ---- */
 /* =====================================================================
    RummyNest — app core (storage · settings · screens · cards · sound)
    ===================================================================== */
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = 'rummy_';
@@ -2709,7 +2742,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 
 /* ---------- settings ---------- */
 const DEF = {
-  name: '', lang: 'he', theme: 'gold', mode: 'night', board: 'petrol', skin: 'cards', four: false,
+  name: '', lang: 'he', theme: 'gold', mode: 'night', board: 'petrol', talk: true, skin: 'cards', four: false,
   sound: true, vib: true, sort: 'melds', memory: true, oneTap: true,
   target: 100, bonuses: true, bigGin: false, level: 1, variant: 'gin', tutDone: false,
   horThr: 30, horJokers: 2, horAceHigh: true, horTarget: 300
@@ -2773,7 +2806,7 @@ function cardBase(c) {
   const s = RC.suit(c % 52); return (s === 1 ? 'red' : s === 2 ? 'red s2' : s === 3 ? 's3' : '') + ' t' + s;
 }
 function cardInner(c) {
-  if (c >= 104) return '<div class="ix">★</div><div class="jkf">🃏</div><div class="ix b">★</div><div class="tn"><b>☺</b>☺<i></i></div>';
+  if (c >= 104) return '<div class="ix">★</div><img class="court" src="joker.webp" alt="" decoding="async"><div class="jkf">🃏</div><div class="ix b">★</div><div class="tn"><b>☺</b>☺<i></i></div>';
   const s = RC.suit(c % 52), r = RC.rank(c);
   const mid = r > 10 ? '<img class="court" src="face-' + RL[r].toLowerCase() + '.webp" alt="" decoding="async"><div class="face">' + RL[r] + '</div>' : '<div class="pip">' + SUITS[s] + '</div>';
   return '<div class="ix">' + RL[r] + '<s>' + SUITS[s] + '</s></div>' + mid + '<div class="ix b">' + RL[r] + '<s>' + SUITS[s] + '</s></div>' +
@@ -3496,7 +3529,7 @@ function avatarNo(s, v) {
   return pick(AV_HUMAN, s);
 }
 const avSrc = n => 'av-' + String(n).padStart(2, '0') + '.webp';
-function setAv(img, s, v) { const src = avSrc(avatarNo(s, v)); if (img && img._s !== src) { img._s = src; img.src = src; } }
+function setAv(img, s, v) { const src = moodSrc(avatarNo(s, v), typeof moodOf === 'function' ? moodOf(s, v) : ''); if (img && img._s !== src) { img._s = src; img.src = src; } }
 function setBadge(img, s) { const p = G && G.pers && G.pers[s], src = p ? 'md-' + p + '.webp' : ''; if (img._s !== src) { img._s = src; img.src = src || 'data:,'; img.hidden = !p; } }
 function seatEl(box, o) {
   let e = box.querySelector('.hopp[data-seat="' + o + '"]');
@@ -4537,7 +4570,7 @@ function renderSettings() {
     '<div id="skinPrev" style="display:flex;gap:6px;direction:ltr;justify-content:center;margin:10px 0">' + [0, 14, 27, 51, 39].map(c => cardHTML(c, '', 'style="--w:44px"')).join('') + '</div>' +
     sw('four', T('fourColor'), T('fourColorSub')) + '</div>' +
     '<div class="card"><h3>' + esc(T('play')) + '</h3><label class="f">' + esc(T('sortBy')) + '</label>' + seg('sort', [['melds', T('sort_melds')], ['suit', T('sort_suit')], ['rank', T('sort_rank')]]) +
-    sw('oneTap', T('oneTap'), T('oneTapSub')) + sw('memory', T('memoryAid'), T('memoryAidSub')) + sw('sound', T('sound')) + sw('vib', T('vibration')) + '</div>' +
+    sw('oneTap', T('oneTap'), T('oneTapSub')) + sw('memory', T('memoryAid'), T('memoryAidSub')) + sw('sound', T('sound')) + sw('talk', T('talkOn'), T('talkOnSub')) + sw('vib', T('vibration')) + '</div>' +
     '<div class="card"><h3>' + esc(T('gameRules')) + '</h3><p class="muted">' + esc(T('rulesForNew')) + '</p><label class="f">' + esc(T('target')) + '</label>' + seg('target', [[50, '50'], [100, '100'], [150, '150'], [250, '250']]) +
     sw('bonuses', T('bonuses'), T('bonusesSub')) + sw('bigGin', T('bigGin'), T('bigGinSub')) + '</div>' +
     '<div class="card"><h3>' + esc(T('hor')) + '</h3><p class="muted">' + esc(T('rulesForNew')) + '</p><label class="f">' + esc(T('openThr')) + '</label>' + seg('horThr', [[30, '30'], [40, '40'], [51, '51']]) +
@@ -4691,6 +4724,119 @@ function init() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !q.get('nosw')) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 document.addEventListener('DOMContentLoaded', init);
+
+/* ---- life.js ---- */
+/* =====================================================================
+   RummyNest 2.5 — the table comes alive
+   Reads only the view every phone already has (v.log, v.turn, v.res), so it
+   works the same vs computer, on one phone and online. Nothing here waits:
+   faces, bubbles, sounds and animations never hold the game back.
+   ===================================================================== */
+const LIFE = { key: '', seen: 0, mood: {}, bubT: {}, lastBub: 0, tbl: 0, disc: null, apply: 0 };
+const WOW_OK = new Set([2, 3, 11]);                 // only Ruti, Beni and Shimon have a "wow" face
+function moodSrc(n, m) {
+  if (m === 'wow' && !WOW_OK.has(n)) m = '';
+  return 'av-' + String(n).padStart(2, '0') + (m ? '-' + m : '') + '.webp';
+}
+// mood of a seat right now: a short reaction wins over "thinking"; the end of a round wins over both
+function moodOf(s, v) {
+  if (!v) return '';
+  if (v.phase === 'end' && v.res) { const w = v.res.winner; return w == null ? '' : (w === s ? 'happy' : 'upset'); }
+  const m = LIFE.mood[s]; if (m && m.until > Date.now()) return m.m;
+  if (v.turn === s && s !== v.seat) return 'think';
+  return '';
+}
+function setMood(s, m, ms) {
+  LIFE.mood[s] = { m, until: Date.now() + ms };
+  clearTimeout(LIFE.apply); LIFE.apply = setTimeout(() => { if (G && SCREEN === 'game') renderGame(); }, ms + 30);
+}
+/* ---- speech bubbles: only the three with a personality talk ---- */
+function talkLine(p, ev) { const s = T('tk_' + p + '_' + ev); if (!s || s === 'tk_' + p + '_' + ev) return ''; const a = s.split('|'); return a[Math.floor(Math.random() * a.length)]; }
+function bubble(s, ev, force) {
+  const p = G && G.pers && G.pers[s]; if (!p || ST.talk === false) return;
+  const now = Date.now(); if (!force && now - LIFE.lastBub < 5000) return;      // one voice at a time, not a chatter
+  const line = talkLine(p, ev); if (!line) return;
+  const host = $('#hOpps .hopp[data-seat="' + s + '"]'); if (!host) return;
+  let b = host.querySelector('.bub'); if (!b) { b = document.createElement('span'); b.className = 'bub'; host.appendChild(b); }
+  $$('#hOpps .bub.on').forEach(x => x.classList.remove('on'));        // only one bubble on the table at a time
+  b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+  LIFE.lastBub = now; clearTimeout(LIFE.bubT[s]); LIFE.bubT[s] = setTimeout(() => b.classList.remove('on'), 2800);
+}
+/* ---- read what happened (before the draw, so faces change in the same frame) ---- */
+function lifeScan(v) {
+  if (!v || !G) return; LIFE.fresh = [];
+  const key = G.var + ':' + (G.mode || '') + ':' + (v.roundNo || v.handNo || 0) + ':' + v.n;
+  if (key !== LIFE.key) {                     // a new round: deal the cards in
+    const first = !LIFE.key || LIFE.key.split(':')[0] !== G.var;
+    LIFE.key = key; LIFE.seen = v.log.length; LIFE.mood = {}; LIFE.tbl = (v.table || []).length; LIFE.disc = null;
+    LIFE.deal = !first || v.log.length < 2;
+    return;
+  }
+  const tiles = isRkb() || ST.skin === 'tiles', fresh = v.log.slice(LIFE.seen); LIFE.seen = v.log.length; LIFE.fresh = fresh;
+  for (const e of fresh) {
+    const s = e[0], a = e[1], other = s !== v.seat;
+    if (a === 'open' || a === 'meld' || a === 'lay' || a === 'commit') {
+      setMood(s, 'happy', 2600);
+      if (other) { sfx(tiles ? 'tile' : 'place'); if (ST.talk !== false && G.pers && G.pers[s] && Math.random() < .55) bubble(s, 'meld'); }
+    } else if (a === 'swap') {
+      setMood(s, 'happy', 2600);
+      for (let o = 0; o < v.n; o++) if (o !== s) setMood(o, 'wow', 2200);
+      if (other) sfx('place');
+    } else if (a === 'knock' || a === 'gin' || a === 'out') {
+      const others = []; for (let o = 0; o < v.n; o++) if (o !== s) { setMood(o, 'wow', 1600); if (G.pers && G.pers[o]) others.push(o); }
+      if (others.length) bubble(others[Math.floor(Math.random() * others.length)], 'wow', true);   // one voice, never a chorus
+    } else if (other && (a === 'draw' || a === 'take')) sfx(tiles && a === 'draw' ? 'tile' : 'slide');
+    else if (other && a === 'discard') sfx('card');
+  }
+  // the end of a round: the winner smiles, the others don't — and one of them says so
+  if (v.phase === 'end' && v.res && LIFE.endKey !== key) {
+    LIFE.endKey = key; const w = v.res.winner;
+    if (w != null) { if (G.pers && G.pers[w]) setTimeout(() => bubble(w, 'win', true), 900); else { const l = Object.keys(G.pers || {}).map(Number).find(o => o !== w); if (l != null) setTimeout(() => bubble(l, 'lose', true), 900); } }
+  }
+}
+/* ---- small motion on the table (CSS only, after the draw) ---- */
+function lifeAfter(v) {
+  if (!v || !G) return; const fresh = LIFE.fresh || [];
+  if (LIFE.deal) { LIFE.deal = false; dealIn(); }
+  if (!isRkb() && v.table) {
+    const ml = $$('#hTable .hmeld');
+    if (v.table.length > LIFE.tbl) ml.slice(LIFE.tbl).forEach(e => e.classList.add('pop'));
+    for (const e of fresh) if (e[1] === 'lay' && ml[e[3]]) ml[e[3]].classList.add('grow');
+    LIFE.tbl = v.table.length;
+  }
+  const top = v.discard && v.discard.length ? v.discard[v.discard.length - 1] : null;
+  if (top !== LIFE.disc) { const d = $('#discStack .pc'); if (d && LIFE.disc !== null && top != null) d.classList.add('pop'); LIFE.disc = top; }
+}
+{ const _rg = renderGame;
+  renderGame = function () { let v = null; try { v = SCREEN === 'game' ? curView() : null; lifeScan(v); } catch (e) { }
+    const r = _rg.apply(this, arguments); try { lifeAfter(v); } catch (e) { } return r; }; }
+function dealIn() {
+  const h = $('#hand'); if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('#hand .pc').forEach((e, i) => e.style.setProperty('--i', i));
+  h.classList.remove('deal'); void h.offsetWidth; h.classList.add('deal'); sfx('shuffle');
+  clearTimeout(LIFE.dealT); LIFE.dealT = setTimeout(() => h.classList.remove('deal'), 1500);
+}
+/* ---- sounds made in the browser (no files): card on felt, tile on tile, a riffle ---- */
+function sfx(kind) {
+  if (!ST.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime;
+    const noise = (dur, at, f, q, type, vol, pow) => {
+      const b = AC.createBuffer(1, Math.ceil(AC.sampleRate * dur), AC.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, pow || 3);
+      const s = AC.createBufferSource(); s.buffer = b; const fl = AC.createBiquadFilter(); fl.type = type || 'bandpass'; fl.frequency.value = f; fl.Q.value = q || 1;
+      const g = AC.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(AC.destination); s.start(t + at);
+    };
+    const knock = (f, at, vol, dur) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t + at); o.frequency.exponentialRampToValueAtTime(f * .6, t + at + dur); g.gain.setValueAtTime(vol, t + at); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur); o.connect(g); g.connect(AC.destination); o.start(t + at); o.stop(t + at + dur + .02); };
+    if (kind === 'slide') noise(.16, 0, 2400, .6, 'bandpass', .22, 1.6);                         // a card pulled across felt
+    else if (kind === 'card') { noise(.05, 0, 3000, .8, 'highpass', .3, 3); knock(180, 0, .12, .06); }
+    else if (kind === 'place') { noise(.07, 0, 1800, .9, 'bandpass', .32, 2.5); knock(150, .005, .16, .08); }   // cards laid down
+    else if (kind === 'tile') { noise(.03, 0, 3200, 4, 'bandpass', .45, 4); knock(1150, 0, .1, .05); knock(700, .045, .07, .04); }  // tile clicks on tile
+    else if (kind === 'shuffle') { for (let i = 0; i < 9; i++) noise(.03, i * .045, 3500 + i * 120, 1.2, 'bandpass', .16, 3); }
+  } catch (e) { }
+}
 
 /* ---- back.js ---- */
 /* =====================================================================
