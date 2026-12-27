@@ -1,9 +1,10 @@
 /* RummyNest service worker — bump VERSION on every upload */
-const VERSION = 'rummynest-v10';   // 2.3.0
+const VERSION = 'rummynest-v11';   // 2.4.0
 const FILES = ['./', 'index.html', 'manifest.json', 'privacy_policy.html', 'icon-192.png', 'icon-512.png',
   // 2.3: the salon (rendered table, room, medallions, home pictures) and local fonts
   'table-p.webp', 'table-l.webp', 'bg-lib.webp', 'hero-gin.webp', 'hero-hor.webp', 'hero-rkb.webp',
-  'av-careful.webp', 'av-bold.webp', 'av-guard.webp', 'av-s0.webp', 'av-s1.webp', 'av-s2.webp', 'av-s3.webp',
+  'md-careful.webp', 'md-bold.webp', 'md-guard.webp', 'tile.webp', 'face-j.webp', 'face-q.webp', 'face-k.webp', 'back-1.webp', 'back-2.webp',
+  'av-01.webp', 'av-02.webp', 'av-03.webp', 'av-04.webp', 'av-05.webp', 'av-06.webp', 'av-07.webp', 'av-08.webp', 'av-09.webp', 'av-10.webp', 'av-11.webp', 'av-12.webp',
   'f-rubik-la.woff2', 'f-rubik-he.woff2', 'f-rubik-cy.woff2', 'f-rubik-ar.woff2', 'f-secular-la.woff2', 'f-secular-he.woff2'];
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RummyNest</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#070707;color:#f3efe4;font-family:system-ui;text-align:center"><div><div style="font-size:64px">🃏</div><h2>אין חיבור לאינטרנט · You are offline</h2><p>האפליקציה תיטען כשהחיבור יחזור.</p><button onclick="location.reload()" style="font-size:18px;padding:12px 24px;border-radius:12px;border:2px solid #d4a940;background:#d4a940;color:#140f02">נסה שוב · Retry</button></div>';
 // Cloudflare answers x.html with a 308 to x — every navigation answer is served as a clean (non-redirected) copy

@@ -405,6 +405,34 @@ input.in,select.in{width:100%;min-height:48px;border-radius:12px;border:1.5px so
 .modes .mode.main{grid-column:1/-1;border-color:var(--acc)}
 #mOnline{grid-column:1/-1}
 
+/* ---------------- 2.4: painted court cards, ornate backs, the cast ---------------- */
+.pc .court{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pc .court+.face{display:none}
+.pc .ix{z-index:1}
+.pc:has(.court) .ix{background:rgba(253,251,244,.92);border-radius:calc(var(--w)*.06);padding:1px 1px 2px}
+[data-skin="tiles"] .pc .court{display:none}
+[data-skin="cards"] .pc.bk{background:#0b0a08 var(--rn-back,url('back-1.webp')) center/cover;border:0}
+[data-skin="cards"] .pc.bk::after{display:none}
+.av{position:relative}
+.av .bdg{position:absolute;bottom:-3px;inset-inline-start:-6px;width:28px;height:28px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.6)}
+.av .bdg[hidden]{display:none}
+.av>img:first-child{border-radius:50%;box-shadow:0 0 0 2.5px var(--acc),0 0 0 4.5px #1c120a}
+.hopp .dot{z-index:3}
+.dwline .me{display:flex;align-items:center;gap:8px}
+.myav{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--acc),0 4px 10px rgba(0,0,0,.6)}
+.avgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.avgrid button,.backs button{padding:3px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);cursor:pointer;aspect-ratio:1}
+.avgrid img{display:block;width:100%;border-radius:50%}
+.avgrid button[aria-pressed="true"],.backs button[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.backs{display:flex;gap:12px}.backs button{width:64px;aspect-ratio:auto;border-radius:10px}.backs img{display:block;width:100%;border-radius:6px}
+
+/* rendered tiles (Rummikub and the tiles skin) */
+[data-skin="tiles"] .pc,[data-skin="tiles"] .pc.bk{background:url('tile.webp') center/100% 100% no-repeat;border:0;box-shadow:0 4px 7px rgba(0,0,0,.38)}
+[data-skin="tiles"] .pc .tn{padding-bottom:calc(var(--w)*.26)}
+[data-skin="tiles"] .pc .tn i{bottom:calc(var(--w)*.2)}
+[data-skin="tiles"] .pc .tn b{top:calc(var(--w)*.07);left:calc(var(--w)*.11)}
+[data-skin="tiles"] .pc.sel{box-shadow:0 0 0 3px var(--acc2),0 8px 14px rgba(0,0,0,.5)}
+
 /* ---------------- small phones ---------------- */
 @media (max-width:380px){
   .av{width:58px;height:58px}.hopp b{font-size:12.5px}.hopp small{font-size:11px}
@@ -489,7 +517,7 @@ input.in,select.in{width:100%;min-height:48px;border-radius:12px;border:1.5px so
     <div class="msg" id="gMsg" aria-live="polite"></div>
   </div>
   <div class="mine">
-    <div class="dwline"><span><span data-t="deadwood"></span>: <b id="myDw">0</b></span><span class="chip hide" id="canKnock"></span><span class="chip" id="mySort"></span></div>
+    <div class="dwline"><span class="me"><img id="myAv" class="myav" alt="" width="40" height="40"><span><span data-t="deadwood"></span>: <b id="myDw">0</b></span></span><span class="chip hide" id="canKnock"></span><span class="chip" id="mySort"></span></div>
     <div class="hstage hide" id="hStage"></div>
     <div class="hand" id="hand"></div>
   </div>
@@ -2638,19 +2666,29 @@ rulesHorHtml:"<h2>رامي بتنزيل أول</h2><h3>التحضير</h3><p>2�
 
 /* ---- i18n/v3_he.js ---- */
 Object.assign(LANG.he, {"pressAgainExit": "לחץ שוב כדי לצאת", "playCpu": "שחק נגד המחשב", "bPetrol": "פטרול", "bFelt": "ירוק", "bWood": "בורדו", "bContrast": "שחור", "tableColor": "צבע הלבד"});
+Object.assign(LANG.he, {"myAvatar": "הדמות שלך", "cardBack": "גב הקלף", "castNote": "רותי, בני ושמעון תמיד נראים אותו דבר — הם שחקני המחשב עם האופי."});
+
 /* ---- i18n/v3_en.js ---- */
 Object.assign(LANG.en, {"pressAgainExit": "Press back again to exit", "playCpu": "Play vs computer", "bPetrol": "Teal", "bFelt": "Green", "bWood": "Burgundy", "bContrast": "Black", "tableColor": "Felt colour"});
+Object.assign(LANG.en, {"myAvatar": "Your character", "cardBack": "Card back", "castNote": "Ruti, Beni and Shimon always look the same — they are the computer players with a personality."});
+
 /* ---- i18n/v3_ru.js ---- */
 Object.assign(LANG.ru, {"pressAgainExit": "Нажмите ещё раз, чтобы выйти", "playCpu": "Играть с компьютером", "bPetrol": "Бирюзовый", "bFelt": "Зелёный", "bWood": "Бордовый", "bContrast": "Чёрный", "tableColor": "Цвет сукна"});
+Object.assign(LANG.ru, {"myAvatar": "Ваш персонаж", "cardBack": "Рубашка карт", "castNote": "Рути, Бени и Шимон всегда выглядят одинаково — это компьютерные игроки с характером."});
+
 /* ---- i18n/v3_es.js ---- */
 Object.assign(LANG.es, {"pressAgainExit": "Pulsa atrás otra vez para salir", "playCpu": "Jugar contra la máquina", "bPetrol": "Petróleo", "bFelt": "Verde", "bWood": "Burdeos", "bContrast": "Negro", "tableColor": "Color del tapete"});
+Object.assign(LANG.es, {"myAvatar": "Tu personaje", "cardBack": "Reverso de las cartas", "castNote": "Ruti, Beni y Shimón siempre se ven igual: son los jugadores de la máquina con carácter."});
+
 /* ---- i18n/v3_ar.js ---- */
 Object.assign(LANG.ar, {"pressAgainExit": "اضغط مرة أخرى للخروج", "playCpu": "العب ضد الكمبيوتر", "bPetrol": "أزرق مخضر", "bFelt": "أخضر", "bWood": "عنابي", "bContrast": "أسود", "tableColor": "لون الطاولة"});
+Object.assign(LANG.ar, {"myAvatar": "شخصيتك", "cardBack": "ظهر الورق", "castNote": "روتي وبيني وشمعون يبدون دائمًا بنفس الشكل — إنهم لاعبو الكمبيوتر أصحاب الشخصية."});
+
 /* ---- app_core.js ---- */
 /* =====================================================================
    RummyNest — app core (storage · settings · screens · cards · sound)
    ===================================================================== */
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.4.0';
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = 'rummy_';
@@ -2700,6 +2738,7 @@ const THEME_COL = { gold: '#d4a940', silver: '#c9ced6', emerald: '#3fbf7f', ruby
 function applyLook() {
   const d = document.documentElement;
   d.dataset.theme = ST.theme; d.dataset.mode = ST.mode; d.dataset.board = ST.board; d.dataset.skin = ST.skin; d.dataset.four = ST.four ? '1' : '0';
+  d.style.setProperty('--rn-back', "url('back-" + (ST.back === 2 ? 2 : 1) + ".webp')");
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = ST.mode === 'day' ? '#f4f2ec' : '#0a0a0a';
   const hm = $('#hMode'); if (hm) hm.textContent = ST.mode === 'day' ? '☀️' : '🌙';
 }
@@ -2736,7 +2775,7 @@ function cardBase(c) {
 function cardInner(c) {
   if (c >= 104) return '<div class="ix">★</div><div class="jkf">🃏</div><div class="ix b">★</div><div class="tn"><b>☺</b>☺<i></i></div>';
   const s = RC.suit(c % 52), r = RC.rank(c);
-  const mid = r > 10 ? '<div class="face">' + RL[r] + '</div>' : '<div class="pip">' + SUITS[s] + '</div>';
+  const mid = r > 10 ? '<img class="court" src="face-' + RL[r].toLowerCase() + '.webp" alt="" decoding="async"><div class="face">' + RL[r] + '</div>' : '<div class="pip">' + SUITS[s] + '</div>';
   return '<div class="ix">' + RL[r] + '<s>' + SUITS[s] + '</s></div>' + mid + '<div class="ix b">' + RL[r] + '<s>' + SUITS[s] + '</s></div>' +
     '<div class="tn"><b>' + r + '</b>' + r + '<i></i></div>';
 }
@@ -3101,7 +3140,8 @@ function renderGame() {
   setT($('#gScore'), iso(v.scores[s] + ' : ' + v.scores[o]));
   // opponent
   setT($('#oName'), nameOf(v, o) + (isSub(o) ? ' 🤖' : ''));
-  { const im = $('#oAv img'), src = 'av-s1.webp'; if (im && im._s !== src) { im._s = src; im.src = src; } }
+  setAv($('#oAv img'), o, v);
+  setAv($('#myAv'), v.seat, v);
   const stat = $('#oStat');
   if (v.phase === 'end') setT(stat, '');
   else if (v.turn === o) setT(stat, G.mode === 'cpu' || isSub(o) ? T('thinking') : T('theirTurn'));
@@ -3443,13 +3483,27 @@ function startHor(o) {
 }
 const SEATC = ['#e8b931', '#4aa8e8', '#e0566a', '#3fbf7f'];
 /* 2.3: seats are built once and then only updated (avatar · name · cards · score · last action) */
-function avatarOf(s) { return G && G.pers && G.pers[s] ? G.pers[s] : 's' + (s % 4); }
+/* 2.4: the AppNest cast (same 12 faces as PokerNest). Ruti, Beni and Shimon always look the same */
+const AV_PERS = { careful: 3, bold: 2, guard: 11 }, AV_BOT = [6, 12, 9, 7], AV_HUMAN = [4, 1, 5, 8, 10];
+const myAv = () => Math.max(1, Math.min(12, Number(ST.avatar) || 4));
+function avatarNo(s, v) {
+  const bot = G && ((G.bots && G.bots[s] != null) || (!isHor() && (G.mode === 'cpu' || G.mode === 'daily') && s === 1));
+  const pick = (list, i) => { const l = list.filter(n => n !== myAv() || G.mode === 'two'); return l[i % l.length]; };
+  if (bot && G.pers && G.pers[s]) return AV_PERS[G.pers[s]];
+  if (bot) return pick(AV_BOT, Math.max(0, s - 1));
+  if (G && G.mode === 'two') return AV_HUMAN[s % AV_HUMAN.length];
+  if (v && s === v.seat) return myAv();
+  return pick(AV_HUMAN, s);
+}
+const avSrc = n => 'av-' + String(n).padStart(2, '0') + '.webp';
+function setAv(img, s, v) { const src = avSrc(avatarNo(s, v)); if (img && img._s !== src) { img._s = src; img.src = src; } }
+function setBadge(img, s) { const p = G && G.pers && G.pers[s], src = p ? 'md-' + p + '.webp' : ''; if (img._s !== src) { img._s = src; img.src = src || 'data:,'; img.hidden = !p; } }
 function seatEl(box, o) {
   let e = box.querySelector('.hopp[data-seat="' + o + '"]');
   if (!e) {
     e = document.createElement('div'); e.dataset.seat = o;
-    setH(e, '<span class="av"><img alt="" decoding="async" width="66" height="66"></span><span class="dot"></span><span class="sx"><b></b><small class="cnt"></small><small class="act"></small></span>');
-    e._r = { img: e.querySelector('img'), dot: e.querySelector('.dot'), nm: e.querySelector('b'), cnt: e.querySelector('.cnt'), act: e.querySelector('.act') };
+    setH(e, '<span class="av"><img alt="" decoding="async" width="66" height="66"><img class="bdg" alt="" hidden></span><span class="dot"></span><span class="sx"><b></b><small class="cnt"></small><small class="act"></small></span>');
+    e._r = { img: e.querySelector('img'), bdg: e.querySelector('.bdg'), dot: e.querySelector('.dot'), nm: e.querySelector('b'), cnt: e.querySelector('.cnt'), act: e.querySelector('.act') };
     box.appendChild(e);
   }
   return e;
@@ -3461,7 +3515,7 @@ function renderSeats(v, icon, actOf) {
     if (box.children[k - 1] !== e) box.insertBefore(e, box.children[k - 1] || null);
     const dot = G.mode !== 'online' || (G.bots && G.bots[o] != null) ? 'on' : (isSub(o) ? 'sub' : (rosterOnline(linkOf(o)) ? 'on' : ''));
     setCls(e, 'hopp' + (turn ? ' turn' : '') + (v.opened[o] ? ' opened' : '')); setSty(e, '--seat', SEATC[o]);
-    const src = 'av-' + avatarOf(o) + '.webp'; if (r.img._s !== src) { r.img._s = src; r.img.src = src; }
+    setAv(r.img, o, v); setBadge(r.bdg, o);
     setCls(r.dot, 'dot ' + dot);
     setT(r.nm, horShort(v, o));
     setT(r.cnt, iso(icon + ' ' + v.counts[o]) + ' · ' + iso(String(v.scores[o])) + (v.opened[o] ? ' · ✓' + T('openedS') : ''));
@@ -3543,6 +3597,7 @@ function renderHor() {
   setT($('#gSub'), T('toN', v.target) + ' · ' + T('openN', v.threshold));
   setT($('#gScore'), iso(String(v.scores[s])));
   renderSeats(v, '🂠', horLastAct);
+  setAv($('#myAv'), v.seat, v);
   // table melds
   const one = SELS.length === 1 ? SELS[0] : null, canLay = myTurn && v.phase === 'play' && v.opened[s];
   const mw = Math.max(26, Math.min(36, Math.round(dim().w / 12.5)));
@@ -3896,6 +3951,7 @@ function renderRkb() {
   setT($('#gSub'), T('toN', v.target) + ' · ' + T('openN', v.threshold));
   setT($('#gScore'), iso(String(v.scores[s])));
   renderSeats(v, '▮', rkbLast);
+  setAv($('#myAv'), v.seat, v);
   // the table: every set, red when it is not valid yet; "+" makes a new set
   const tw = Math.max(26, Math.min(38, Math.round(dim().w / 11.5)));
   const canEdit = myTurn && !hidden;
@@ -4472,6 +4528,8 @@ function renderSettings() {
   const b = $('#setBody');
   b.innerHTML =
     '<div class="card"><h3>' + esc(T('profile')) + '</h3><label class="f" for="sName">' + esc(T('yourName')) + '</label><input class="in" id="sName" maxlength="20" value="' + esc(ST.name) + '"><label class="f" for="sLang">' + esc(T('language')) + '</label><select class="in" id="sLang">' + Object.keys(LANGS).map(k => '<option value="' + k + '" ' + (ST.lang === k ? 'selected' : '') + '>' + LANGS[k] + '</option>').join('') + '</select></div>' +
+    '<div class="card"><h3>' + esc(T('myAvatar')) + '</h3><div class="avgrid">' + Array.from({ length: 12 }, (_, i) => '<button data-avpick="' + (i + 1) + '" aria-pressed="' + (myAv() === i + 1) + '" aria-label="' + esc(T('myAvatar')) + ' ' + (i + 1) + '"><img src="' + avSrc(i + 1) + '" alt="" loading="lazy"></button>').join('') + '</div><p class="muted" style="margin:8px 0 0">' + esc(T('castNote')) + '</p></div>' +
+    '<div class="card"><h3>' + esc(T('cardBack')) + '</h3><div class="backs">' + [1, 2].map(n => '<button data-backpick="' + n + '" aria-pressed="' + ((ST.back === 2 ? 2 : 1) === n) + '" aria-label="' + esc(T('cardBack')) + ' ' + n + '"><img src="back-' + n + '.webp" alt=""></button>').join('') + '</div></div>' +
     '<div class="card"><h3>' + esc(T('look')) + '</h3><label class="f">' + esc(T('theme')) + '</label><div class="swatches">' + THEMES.map(t => '<button class="swatch ' + (ST.theme === t ? 'on' : '') + '" data-theme-pick="' + t + '" style="background:' + THEME_COL[t] + '" aria-label="' + t + '"></button>').join('') + '</div>' +
     '<label class="f">' + esc(T('dayNight')) + '</label>' + seg('mode', [['night', '🌙 ' + T('night')], ['day', '☀️ ' + T('day')]]) +
     '<label class="f">' + esc(T('tableColor')) + '</label>' + seg('board', [['petrol', T('bPetrol')], ['felt', T('bFelt')], ['wood', T('bWood')], ['blue', T('bBlue')], ['contrast', T('bContrast')], ['theme', T('bTheme')]]) +
@@ -4491,6 +4549,8 @@ function renderSettings() {
   $('#sName').onchange = e => { ST.name = e.target.value.trim().slice(0, 20); saveST(); };
   $('#sLang').onchange = e => { ST.lang = e.target.value; saveST(); applyLang(); renderSettings(); renderHome(); };
   $$('#setBody [data-theme-pick]').forEach(x => x.onclick = () => { ST.theme = x.dataset.themePick; saveST(); applyLook(); renderSettings(); });
+  $$('#setBody [data-avpick]').forEach(x => x.onclick = () => { ST.avatar = +x.dataset.avpick; saveST(); renderSettings(); });
+  $$('#setBody [data-backpick]').forEach(x => x.onclick = () => { ST.back = +x.dataset.backpick; saveST(); applyLook(); renderSettings(); });
   $$('#setBody [data-seg]').forEach(sg => sg.onclick = e => { const v = e.target.closest('[data-v]'); if (!v) return; const k = sg.dataset.seg; ST[k] = isNaN(+v.dataset.v) ? v.dataset.v : +v.dataset.v; saveST(); applyLook(); renderSettings(); });
   $$('#setBody .sw').forEach(x => { const f = () => { ST[x.dataset.k] = !ST[x.dataset.k]; saveST(); applyLook(); renderSettings(); }; x.onclick = f; x.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
   $('#sBackup').onclick = backup;
